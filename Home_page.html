@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignEase - Sign Language Assistant</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<!-- Google Fonts: Inter for readability -->
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap
+" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+},
+colors: {
+primary: {
+50: '#eff6ff',
+100: '#dbeafe',
+500: '#3b82f6',
+600: '#2563eb',
+700: '#1d4ed8',
+},
+teal: {
+400: '#2dd4bf',
+500: '#14b8a6',
+},
+purple: {
+400: '#c084fc',
+500: '#a855f7',
+}
+},
+boxShadow: {
+'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+'card': '0 10px 30px -5px rgba(59, 130, 246, 0.1)',
+'glow': '0 0 20px rgba(45, 212, 191, 0.4)',
+}
+}
+}
+}
+</script>
+<style>
+/* Custom accessibility focus ring */
+*:focus-visible {
+outline: 3px solid #3b82f6;
+outline-offset: 2px;
+}
+/* Smooth gradient animation */
+.bg-gradient-animate {
+background-size: 200% 200%;
+animation: gradientMove 6s ease infinite;
+}
+@keyframes gradientMove {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+.glass-panel {
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255, 255, 255, 0.5);
+}
+/* Floating animation for illustration elements */
+.float-slow { animation: float 6s ease-in-out infinite; }
+.float-medium { animation: float 5s ease-in-out infinite 1s; }
+.float-fast { animation: float 4s ease-in-out infinite 2s; }
+@keyframes float {
+0% { transform: translateY(0px); }
+50% { transform: translateY(-10px); }
+100% { transform: translateY(0px); }
+}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex justify-center items-start
+pt-0 sm:pt-10 pb-0 sm:pb-10 selection:bg-teal-200">
+<!-- Mobile Frame Container -->
+<main class="w-full max-w-[400px] bg-white sm:rounded-[40px] shadow-2xl
+overflow-hidden relative min-h-[850px] flex flex-col">
+<!-- Decorative Background Blurs -->
+<div class="absolute top-[-10%] right-[-20%] w-72 h-72 bg-purple-400 rounded-full
+mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+<div class="absolute top-[-10%] left-[-20%] w-72 h-72 bg-teal-400 rounded-full
+mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+<div class="absolute bottom-[10%] left-[20%] w-72 h-72 bg-blue-400 rounded-full
+mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+<!-- Header -->
+<header class="relative z-10 px-6 pt-12 pb-4 flex justify-between items-center
+bg-gradient-to-b from-white/90 to-transparent">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-teal-400 rounded-xl flex
+items-center justify-center shadow-lg text-white">
+<i class="ph-bold ph-hands-clapping text-xl"></i>
+</div>
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-slate-800">SignEase</h1>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex
+items-center justify-center transition-colors" aria-label="Settings">
+<i class="ph ph-gear text-xl text-slate-600"></i>
+</button>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto px-6 pb-24 relative z-10 scrollbar-hide">
+<!-- Hero Illustration Area -->
+<div class="mt-4 mb-8 relative w-full aspect-[4/3]">
+<!-- Custom SVG Composition -->
+<svg viewBox="0 0 400 300" class="w-full h-full drop-shadow-lg"
+xmlns="http://www.w3.org/2000/svg">
+<!-- Background shapes -->
+<circle cx="200" cy="150" r="130" fill="#f0f9ff" />
+<path d="M50,250 Q100,200 200,250 T350,250" fill="none" stroke="#e2e8f0"
+stroke-width="2" />
+<!-- Avatar Character (Left - The Helper) -->
+<g class="float-slow">
+<!-- Body -->
+<path d="M80,260 Q80,190 130,190 Q180,190 180,260" fill="#3b82f6" />
+<!-- Head -->
+<circle cx="130" cy="150" r="35" fill="#dbeafe" />
+<!-- Face details -->
+<path d="M120,150 Q130,158 140,150" fill="none" stroke="#3b82f6"
+stroke-width="3" stroke-linecap="round" />
+<circle cx="120" cy="140" r="3" fill="#3b82f6" />
+<circle cx="140" cy="140" r="3" fill="#3b82f6" />
+<!-- Signing Hand -->
+<circle cx="160" cy="190" r="15" fill="#93c5fd" />
+<rect x="155" y="170" width="10" height="25" rx="5" fill="#93c5fd"
+transform="rotate(15 160 190)" />
+</g>
+<!-- User Character (Right - The User) -->
+<g class="float-medium">
+<!-- Body -->
+<path d="M220,260 Q220,190 270,190 Q320,190 320,260" fill="#2dd4bf" />
+<!-- Head -->
+<circle cx="270" cy="150" r="35" fill="#ccfbf1" />
+<!-- Hearing Aid detail -->
+<path d="M306,145 Q312,140 312,155 Q312,165 306,160" fill="none"
+stroke="#0f766e" stroke-width="3" />
+<!-- Face details -->
+<path d="M260,150 Q270,158 280,150" fill="none" stroke="#0f766e"
+stroke-width="3" stroke-linecap="round" />
+<circle cx="260" cy="140" r="3" fill="#0f766e" />
+<circle cx="280" cy="140" r="3" fill="#0f766e" />
+<!-- Interaction Bubbles -->
+<circle cx="200" cy="100" r="5" fill="#c084fc" class="float-fast" />
+<circle cx="215" cy="85" r="8" fill="#a855f7" class="float-fast"
+style="animation-delay: 0.5s"/>
+<path d="M180,80 L220,80 L220,120 L180,120 Z" fill="none" /> <!--
+Bounding box for logic -->
+<!-- Speech/Sign Bubble -->
+<g transform="translate(165, 50)">
+<rect x="0" y="0" width="70" height="50" rx="15" fill="white"
+stroke="#e2e8f0" stroke-width="2"/>
+<path d="M20,25 L30,35 L50,15" fill="none" stroke="#3b82f6"
+stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>
+</div>
+<!-- Tagline -->
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold text-slate-800 mb-3 leading-tight">Bridging Silence
+with <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600
+to-teal-500">Smart Signage</span></h2>
+<p class="text-slate-500 text-lg">Instant sign language translation for seamless
+communication.</p>
+</div>
+<!-- Primary Action -->
+<button class="w-full group relative bg-slate-900 text-white rounded-3xl p-1 pr-2
+shadow-card hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1
+mb-8">
+<div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-teal-500
+to-blue-600 rounded-3xl opacity-100 bg-gradient-animate"></div>
+<div class="relative bg-slate-900 rounded-[22px] flex items-center justify-between
+p-4 group-hover:bg-opacity-95 transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/10 rounded-full flex items-center
+justify-center">
+<i class="ph-fill ph-video-camera text-2xl text-teal-400"></i>
+</div>
+<div class="text-left">
+<span class="block text-sm text-slate-400 font-medium uppercase
+tracking-wider">Tap to begin</span>
+<span class="block text-xl font-bold">Start Translating</span>
+</div>
+</div>
+<div class="w-10 h-10 bg-white text-slate-900 rounded-full flex items-center
+justify-center transform group-hover:rotate-45 transition-transform duration-300">
+<i class="ph-bold ph-arrow-up-right text-xl"></i>
+</div>
+</div>
+</button>
+<!-- Quick Actions Grid -->
+<h3 class="text-lg font-bold text-slate-800 mb-4 px-1">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100
+hover:border-blue-200 transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center
+justify-center mb-4 group-hover:scale-110 transition-transform">
+<i class="ph-duotone ph-book-open-text text-2xl"></i>
+</div>
+<h4 class="font-bold text-slate-800 mb-1">Dictionary</h4>
+<p class="text-xs text-slate-500">Learn 500+ signs</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100
+hover:border-purple-200 transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex
+items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<i class="ph-duotone ph-users-three text-2xl"></i>
+</div>
+<h4 class="font-bold text-slate-800 mb-1">Community</h4>
+<p class="text-xs text-slate-500">Connect & Share</p>
+</div>
+</div>
+<!-- Daily Tip -->
+<div class="mt-6 glass-panel rounded-3xl p-5 flex items-start gap-4">
+<div class="mt-1">
+<i class="ph-fill ph-lightbulb text-yellow-500 text-2xl"></i>
+</div>
+<div>
+<h4 class="font-bold text-slate-800 text-sm">Sign of the Day</h4>
+<p class="text-sm text-slate-600 mt-1">"Hello" - Extend your fingers and cross
+your thumb in front of your palm.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<nav class="absolute bottom-0 w-full bg-white/90 backdrop-blur-md border-t
+border-slate-100 px-6 py-4 z-20">
+<ul class="flex justify-between items-center">
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-blue-600">
+<i class="ph-fill ph-house text-2xl"></i>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+</li>
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-slate-400
+hover:text-slate-600 transition-colors">
+<i class="ph-bold ph-clock-counter-clockwise text-2xl"></i>
+<span class="text-[10px] font-medium">History</span>
+</a>
+</li>
+<!-- Floating Action Button Placeholder in Nav (Visual Only) -->
+<li class="relative -top-8">
+<button class="w-14 h-14 bg-slate-900 rounded-full shadow-lg
+shadow-blue-500/30 flex items-center justify-center text-white hover:scale-105
+transition-transform focus:outline-none focus:ring-4 focus:ring-blue-200">
+<i class="ph-bold ph-microphone text-2xl"></i>
+</button>
+</li>
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-slate-400
+hover:text-slate-600 transition-colors">
+<i class="ph-bold ph-graduation-cap text-2xl"></i>
+<span class="text-[10px] font-medium">Learn</span>
+</a>
+</li>
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-slate-400
+hover:text-slate-600 transition-colors">
+<i class="ph-bold ph-user text-2xl"></i>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</li>
+</ul>
+</nav>
+</main>
+<!-- Script for simple button interactions -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const buttons = document.querySelectorAll('button');
+buttons.forEach(btn => {
+btn.addEventListener('click', () => {
+// Simple tactile feedback simulation
+btn.classList.add('scale-95');
+setTimeout(() => btn.classList.remove('scale-95'), 100);
+});
+});
+});
+</script>
+</body>
+</html>
