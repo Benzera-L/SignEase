@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignEase - Saved Translations</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<!-- Google Fonts -->
+<link
+href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:
+wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+display: ['Outfit', 'sans-serif'],
+},
+colors: {
+brand: {
+bg: '#f8fafc', // Slate 50
+card: '#ffffff',
+text: '#0f172a', // Slate 900
+subtext: '#64748b', // Slate 500
+primary: '#3b82f6', // Blue 500
+teal: '#14b8a6', // Teal 500
+danger: '#ef4444', // Red 500
+}
+},
+boxShadow: {
+'card': '0 2px 8px -2px rgba(0, 0, 0, 0.05), 0 0 4px -2px rgba(0, 0, 0, 0.02)',
+'float': '0 10px 30px -10px rgba(59, 130, 246, 0.2)',
+}
+}
+}
+}
+</script>
+<style>
+/* Hide Scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+/* Tap highlight color removal */
+* {
+-webkit-tap-highlight-color: transparent;
+}
+</style>
+</head>
+<body class="bg-slate-200 text-slate-900 font-sans min-h-screen flex justify-center
+items-center p-0 sm:p-6">
+<!-- Mobile Frame -->
+<main class="w-full max-w-[400px] bg-brand-bg sm:rounded-[32px] shadow-2xl
+overflow-hidden relative h-[100vh] sm:h-[850px] flex flex-col border border-white/50">
+<!-- Header -->
+<header class="bg-white/80 backdrop-blur-md sticky top-0 z-20 px-6 pt-12 pb-4
+border-b border-slate-100">
+<div class="flex items-center justify-between mb-4">
+<button class="w-10 h-10 -ml-2 rounded-full hover:bg-slate-100 flex items-center
+justify-center text-slate-600 transition-colors" aria-label="Go Back">
+<i class="ph-bold ph-arrow-left text-xl"></i>
+</button>
+<h1 class="text-xl font-display font-bold text-slate-800">Saved & History</h1>
+<button class="w-10 h-10 -mr-2 rounded-full hover:bg-slate-100 flex items-center
+justify-center text-slate-600 transition-colors" aria-label="Search">
+<i class="ph-bold ph-magnifying-glass text-xl"></i>
+</button>
+</div>
+<!-- Filter Tabs -->
+<div class="flex gap-3">
+<button class="px-5 py-2 rounded-full bg-slate-900 text-white text-sm
+font-semibold shadow-md">All</button>
+<button class="px-5 py-2 rounded-full bg-white border border-slate-200
+text-slate-600 text-sm font-medium shadow-sm hover:border-blue-200
+transition-colors">Favorites</button>
+<button class="px-5 py-2 rounded-full bg-white border border-slate-200
+text-slate-600 text-sm font-medium shadow-sm hover:border-blue-200
+transition-colors">Recent</button>
+</div>
+</header>
+<!-- Scrollable List Content -->
+<div class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-6">
+<!-- Section: Today -->
+<div>
+<h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3
+ml-1">Today</h2>
+<!-- Card 1 -->
+<article class="bg-white rounded-2xl p-4 shadow-card mb-4 border
+border-transparent hover:border-blue-100 transition-all group">
+<div class="flex items-start gap-4">
+<!-- Visual Icon -->
+<div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-primary flex
+flex-shrink-0 items-center justify-center">
+<i class="ph-fill ph-hands-clapping text-2xl"></i>
+</div>
+<!-- Content -->
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-slate-800 truncate pr-2">"Nice to meet
+you"</h3>
+<button class="text-slate-300 hover:text-yellow-500 transition-colors"
+aria-label="Add to favorites">
+<i class="ph-fill ph-star text-lg"></i>
+</button>
+</div>
+<p class="text-xs text-slate-500 font-medium mt-1">10:42 AM •
+Translation</p>
+</div>
+</div>
+<!-- Action Row -->
+<div class="mt-4 pt-3 border-t border-slate-50 flex items-center
+justify-between">
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-blue-50
+text-brand-primary font-semibold text-sm transition-colors">
+<i class="ph-bold ph-play-circle text-lg"></i>
+Replay Sign
+</button>
+<div class="flex gap-1">
+<button class="w-9 h-9 rounded-lg hover:bg-slate-50 text-slate-400
+hover:text-slate-600 flex items-center justify-center transition-colors" aria-label="Share">
+<i class="ph-bold ph-share-network text-lg"></i>
+</button>
+<button class="w-9 h-9 rounded-lg hover:bg-red-50 text-slate-400
+hover:text-red-500 flex items-center justify-center transition-colors" aria-label="Delete">
+<i class="ph-bold ph-trash text-lg"></i>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-white rounded-2xl p-4 shadow-card border border-transparent
+hover:border-blue-100 transition-all group">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-teal-50 text-brand-teal flex flex-shrink-0
+items-center justify-center">
+<i class="ph-fill ph-hand-waving text-2xl"></i>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-slate-800 truncate pr-2">"Where is the
+bus?"</h3>
+<button class="text-slate-300 hover:text-yellow-500 transition-colors">
+<i class="ph-bold ph-star text-lg"></i>
+</button>
+</div>
+<p class="text-xs text-slate-500 font-medium mt-1">09:15 AM • Text to
+Sign</p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-50 flex items-center
+justify-between">
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-teal-50
+text-brand-teal font-semibold text-sm transition-colors">
+<i class="ph-bold ph-play-circle text-lg"></i>
+Replay Sign
+</button>
+<div class="flex gap-1">
+<button class="w-9 h-9 rounded-lg hover:bg-slate-50 text-slate-400
+hover:text-slate-600 flex items-center justify-center transition-colors">
+<i class="ph-bold ph-share-network text-lg"></i>
+</button>
+<button class="w-9 h-9 rounded-lg hover:bg-red-50 text-slate-400
+hover:text-red-500 flex items-center justify-center transition-colors">
+<i class="ph-bold ph-trash text-lg"></i>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Section: Yesterday -->
+<div>
+<h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3
+ml-1">Yesterday</h2>
+<!-- Card 3 -->
+<article class="bg-white rounded-2xl p-4 shadow-card border border-transparent
+hover:border-blue-100 transition-all group">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-500 flex
+flex-shrink-0 items-center justify-center">
+<i class="ph-fill ph-thumbs-up text-2xl"></i>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-slate-800 truncate pr-2">"Thank you
+very much"</h3>
+<button class="text-yellow-500 transition-colors">
+<i class="ph-fill ph-star text-lg"></i>
+</button>
+</div>
+<p class="text-xs text-slate-500 font-medium mt-1">Yesterday •
+Translation</p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-50 flex items-center
+justify-between">
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg
+hover:bg-indigo-50 text-indigo-600 font-semibold text-sm transition-colors">
+<i class="ph-bold ph-play-circle text-lg"></i>
+Replay Sign
+</button>
+<div class="flex gap-1">
+<button class="w-9 h-9 rounded-lg hover:bg-slate-50 text-slate-400
+hover:text-slate-600 flex items-center justify-center transition-colors">
+<i class="ph-bold ph-share-network text-lg"></i>
+</button>
+<button class="w-9 h-9 rounded-lg hover:bg-red-50 text-slate-400
+hover:text-red-500 flex items-center justify-center transition-colors">
+<i class="ph-bold ph-trash text-lg"></i>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State hint (for visual balance) -->
+<div class="pt-8 text-center opacity-60">
+<p class="text-xs text-slate-400">End of saved items</p>
+</div>
+</div>
+<!-- Floating Action Button (Quick New Translation) -->
+<div class="absolute bottom-6 right-6 z-30">
+<button class="w-14 h-14 rounded-full bg-brand-primary text-white shadow-float flex
+items-center justify-center hover:scale-105 hover:bg-blue-600 transition-all focus:ring-4
+focus:ring-blue-200" aria-label="New Translation">
+<i class="ph-bold ph-plus text-2xl"></i>
+</button>
+</div>
+<!-- Navigation Bar (Active State on History) -->
+<nav class="bg-white border-t border-slate-100 px-6 py-4 z-20">
+<ul class="flex justify-between items-center">
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-slate-400
+hover:text-slate-600 transition-colors p-2">
+<i class="ph-bold ph-house text-2xl"></i>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+</li>
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-brand-primary p-2">
+<i class="ph-fill ph-clock-counter-clockwise text-2xl"></i>
+<span class="text-[10px] font-bold">History</span>
+</a>
+</li>
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-slate-400
+hover:text-slate-600 transition-colors p-2">
+<i class="ph-bold ph-graduation-cap text-2xl"></i>
+<span class="text-[10px] font-medium">Learn</span>
+</a>
+</li>
+<li>
+<a href="#" class="flex flex-col items-center gap-1 text-slate-400
+hover:text-slate-600 transition-colors p-2">
+<i class="ph-bold ph-user text-2xl"></i>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</li>
+</ul>
+</nav>
+</main>
+</body>
+</html>
